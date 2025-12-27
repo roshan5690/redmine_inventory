@@ -1,0 +1,22 @@
+<%= form_for @ip_address, url: (
+  if @ip_address.new_record?
+    @asset ? inventory_asset_ip_addresses_path(@asset) : ip_addresses_path
+  else
+    @asset ? inventory_asset_ip_address_path(@asset, @ip_address) : ip_address_path(@ip_address)
+  end
+) do |f| %>
+  <div class="box tabular">
+    <% unless @ip_address.asset_id.present? %>
+      <p><%= f.label :asset_id, l(:label_asset) %><%= f.collection_select :asset_id, Asset.order(:name), :id, :name, include_blank: true %></p>
+    <% end %>
+    <p><%= f.label :address, l(:label_ip_address) %><%= f.text_field :address %></p>
+    <p><%= f.label :hostname, l(:label_hostname) %><%= f.text_field :hostname %></p>
+    <p><%= f.label :interface, l(:label_interface) %><%= f.text_field :interface %></p>
+    <p><%= f.label :assigned, l(:label_assigned) %><%= f.check_box :assigned %></p>
+    <p><%= f.label :notes, l(:field_description) %><%= f.text_area :notes, rows: 4 %></p>
+  </div>
+  <p class="buttons">
+    <%= f.submit l(:button_save) %>
+  </p>
+<% end %>
+

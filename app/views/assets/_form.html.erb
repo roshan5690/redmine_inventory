@@ -1,0 +1,21 @@
+<%= form_for @asset, url: (@asset.new_record? ? inventory_assets_path : inventory_asset_path(@asset)) do |f| %>
+  <%= error_messages_for @asset %>
+  <div class="box tabular">
+    <p><%= f.label :name, l(:field_name) %><%= f.text_field :name %></p>
+    <p><%= f.label :tag, l(:label_tag) %><%= f.text_field :tag, placeholder: 'WS-001 / SRV-001' %>
+      <em class="info"><%= l(:text_tag_hint) %></em>
+    </p>
+    <p><%= f.label :category, l(:label_category) %><%= f.text_field :category %></p>
+    <p><%= f.label :serial_number, l(:label_serial_number) %><%= f.text_field :serial_number %></p>
+    <p><%= f.label :owner_email, l(:field_mail) %><%= f.email_field :owner_email %></p>
+    <p><%= f.label :location, l(:label_location) %><%= f.text_field :location %></p>
+    <p><%= f.label :owner, l(:label_owner) %><%= f.text_field :owner %></p>
+    <p><%= f.label :status, l(:label_status) %><%= f.select :status, [['in_use','in_use'],['spare','spare'],['retired','retired']] %></p>
+    <p><%= f.label :purchased_on, l(:label_purchased_on) %><%= f.date_field :purchased_on %></p>
+    <p><%= f.label :notes, l(:field_description) %><%= f.text_area :notes, rows: 4 %></p>
+  </div>
+  <p class="buttons">
+    <%= f.submit l(:button_save) %>
+  </p>
+<% end %>
+

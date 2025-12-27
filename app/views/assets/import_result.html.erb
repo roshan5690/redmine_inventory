@@ -1,0 +1,28 @@
+<h2><%= l(:label_import_assets) %></h2>
+
+<div class="box">
+  <p><strong><%= l(:label_created) %>:</strong> <%= @import_result[:created] %></p>
+  <p><strong><%= l(:label_updated) %>:</strong> <%= @import_result[:updated] %></p>
+  <p><strong><%= l(:label_failed) %>:</strong> <%= @import_result[:failed] %></p>
+</div>
+
+<% if @import_result[:failures].any? %>
+  <h3><%= l(:label_errors) %></h3>
+  <table class="list">
+    <thead>
+      <tr>
+        <th>Row</th>
+        <th>Errors</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @import_result[:failures].each do |f| %>
+        <tr>
+          <td><pre><%= f[:row].to_json %></pre></td>
+          <td><%= f[:errors].join(', ') %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
+

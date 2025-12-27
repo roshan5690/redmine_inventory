@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Redmine Asset & IP Inventory — User Manual</title>
+  <style>
+    body{font-family:Segoe UI,Arial,sans-serif;line-height:1.5;margin:40px;color:#222}
+    h1,h2,h3{color:#0b5fa5}
+    code,pre{background:#f6f8fa;border:1px solid #e1e4e8;padding:4px}
+    ul{margin-left:20px}
+  </style>
+  </head>
+<body>
+  <h1>Redmine Asset & IP Inventory — User Manual</h1>
+  <h2>Installation</h2>
+  <p>Copy to <code>REDMINE_ROOT/plugins/redmine_inventory</code>, run migrations, restart Redmine.</p>
+  <h2>Permissions</h2>
+  <p>Grant <code>view_inventory</code> to view; <code>manage_inventory</code> to manage.</p>
+  <h2>Configuration</h2>
+  <ul>
+    <li>Subnet (CIDR), Scanner, Nmap flags</li>
+    <li>OS detection, OUI file</li>
+    <li>Free pool name, Fill missing down</li>
+    <li>Verification months and email subject</li>
+  </ul>
+  <h2>Assets</h2>
+  <p>Create via Inventory → Assets → New. Import CSV via Inventory → Assets → Import Assets (headers include IP).</p>
+  <h2>IP Pools</h2>
+  <p>Create named ranges. Auto-assignment links IPs in ranges.</p>
+  <h2>IP Addresses</h2>
+  <p>Scan network, filter Show unassigned / Show down / Show free (down). Bulk assign to pools.</p>
+  <h2>Network Scan</h2>
+  <p>Use nmap or ping; optional OS detection. Fill missing down for /24 unseen addresses.</p>
+  <h2>Asset Verification</h2>
+  <p>Start cycle to email owners with token links. Confirm/Decline without login. Review and export results.</p>
+  <h2>Export</h2>
+  <p>CSV includes asset and IP details plus verification status.</p>
+  <h2>Troubleshooting</h2>
+  <ul>
+    <li>Unique Tag required</li>
+    <li>Apply migrations for new columns</li>
+    <li>Configure SMTP; set host name</li>
+    <li>Install nmap or switch to ping</li>
+  </ul>
+</body>
+</html>

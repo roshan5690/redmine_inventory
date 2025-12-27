@@ -1,0 +1,59 @@
+<div class="contextual">
+  <% if User.current.allowed_to_globally?(:manage_inventory) %>
+    <%= link_to l(:button_edit), edit_inventory_asset_path(@asset), class: 'icon icon-edit' %>
+    <%= link_to l(:label_ip_address_new), new_inventory_asset_ip_address_path(@asset), class: 'icon icon-add' %>
+  <% end %>
+  <%= link_to l(:label_back_to_list), inventory_assets_path, class: 'icon icon-list' %>
+</div>
+
+<h2><%= @asset.name %> (<%= @asset.tag %>)</h2>
+
+<div class="attributes">
+  <p><strong><%= l(:label_category) %>:</strong> <%= @asset.category %></p>
+  <p><strong><%= l(:label_serial_number) %>:</strong> <%= @asset.serial_number %></p>
+  <p><strong><%= l(:label_location) %>:</strong> <%= @asset.location %></p>
+  <p><strong><%= l(:label_owner) %>:</strong> <%= @asset.owner %></p>
+  <p><strong><%= l(:label_status) %>:</strong> <%= @asset.status %></p>
+  <p><strong><%= l(:label_purchased_on) %>:</strong> <%= format_date(@asset.purchased_on) %></p>
+  <p><strong><%= l(:field_description) %>:</strong> <%= simple_format(@asset.notes) %></p>
+</div>
+
+<h3><%= l(:label_ip_addresses) %></h3>
+<table class="list">
+  <thead>
+    <tr>
+      <th><%= l(:label_ip_address) %></th>
+      <th><%= l(:label_hostname) %></th>
+      <th><%= l(:label_interface) %></th>
+      <th><%= l(:label_assigned) %></th>
+      <th><%= l(:label_mac_address) %></th>
+      <th><%= l(:label_vendor) %></th>
+      <th><%= l(:label_os_name) %></th>
+      <th><%= l(:label_status) %></th>
+      <th><%= l(:label_last_seen) %></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @ip_addresses.each do |ip| %>
+      <tr>
+        <td><%= ip.address %></td>
+        <td><%= ip.hostname %></td>
+        <td><%= ip.interface %></td>
+        <td><%= ip.assigned ? l(:general_text_Yes) : l(:general_text_No) %></td>
+        <td><%= ip.respond_to?(:mac_address) ? ip.mac_address : '' %></td>
+        <td><%= ip.respond_to?(:vendor) ? ip.vendor : '' %></td>
+        <td><%= ip.respond_to?(:os_name) ? ip.os_name : '' %></td>
+        <td><%= ip.respond_to?(:status) ? ip.status : 'unknown' %></td>
+        <td><%= (ip.respond_to?(:last_seen_at) && ip.last_seen_at) ? format_time(ip.last_seen_at) : '' %></td>
+        <td class="nowrap">
+          <% if User.current.allowed_to_globally?(:manage_inventory) %>
+            <%= link_to l(:button_edit), edit_inventory_asset_ip_address_path(@asset, ip), class: 'icon icon-edit' %>
+            <%= link_to l(:button_delete), inventory_asset_ip_address_path(@asset, ip), method: :delete, data: { confirm: l(:text_are_you_sure) }, class: 'icon icon-del' %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+

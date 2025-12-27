@@ -1,0 +1,48 @@
+<fieldset class="box tabular">
+  <p>
+    <label><%= l(:label_inventory_menu_enabled) %></label>
+    <%= check_box_tag 'settings[inventory_menu_enabled]', '1', Setting.plugin_redmine_inventory['inventory_menu_enabled'].to_s == '1' %>
+  </p>
+  <p>
+    <label><%= l(:label_subnet_cidr) %></label>
+    <%= text_field_tag 'settings[subnet_cidr]', Setting.plugin_redmine_inventory['subnet_cidr'].presence || '192.168.2.0/24' %>
+  </p>
+  <p>
+    <label><%= l(:label_scanner) %></label>
+    <%= select_tag 'settings[scanner]', options_for_select([[l(:label_scanner_nmap),'nmap'],[l(:label_scanner_ping),'ping']], Setting.plugin_redmine_inventory['scanner'] || 'nmap') %>
+  </p>
+  <p>
+    <label><%= l(:label_nmap_flags) %></label>
+    <%= text_field_tag 'settings[nmap_flags]', Setting.plugin_redmine_inventory['nmap_flags'].presence || '-sn -PR' %>
+    <em><%= l(:text_nmap_flags_hint) %></em>
+  </p>
+  <p>
+    <label><%= l(:label_fill_missing_down) %></label>
+    <%= check_box_tag 'settings[fill_missing_down]', '1', Setting.plugin_redmine_inventory['fill_missing_down'].to_s == '1' %>
+    <em><%= l(:text_fill_missing_down_hint) %></em>
+  </p>
+  <p>
+    <label><%= l(:label_os_detection_enabled) %></label>
+    <%= check_box_tag 'settings[os_detection_enabled]', '1', Setting.plugin_redmine_inventory['os_detection_enabled'].to_s == '1' %>
+  </p>
+  <p>
+    <label><%= l(:label_oui_file_path) %></label>
+    <%= text_field_tag 'settings[oui_file_path]', Setting.plugin_redmine_inventory['oui_file_path'].to_s %>
+    <em><%= l(:text_oui_file_hint) %></em>
+  </p>
+  <p>
+    <label><%= l(:label_free_pool_name) %></label>
+    <%= text_field_tag 'settings[free_pool_name]', Setting.plugin_redmine_inventory['free_pool_name'].presence || 'Free IPs' %>
+  </p>
+  <hr>
+  <h3><%= l(:label_verification_settings) %></h3>
+  <p>
+    <label><%= l(:label_verification_months) %></label>
+    <%= number_field_tag 'settings[verification_months]', (Setting.plugin_redmine_inventory['verification_months'].presence || 6), min: 1 %>
+  </p>
+  <p>
+    <label><%= l(:label_verification_subject) %></label>
+    <%= text_field_tag 'settings[verification_subject]', Setting.plugin_redmine_inventory['verification_subject'].presence || 'Asset verification request' %>
+  </p>
+</fieldset>
+

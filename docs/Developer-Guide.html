@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Redmine Asset & IP Inventory — Developer Guide</title>
+  <style>
+    body{font-family:Segoe UI,Arial,sans-serif;line-height:1.6;margin:40px;color:#222}
+    h1,h2,h3{color:#0b5fa5}
+    code,pre{background:#f6f8fa;border:1px solid #e1e4e8;padding:4px}
+    ul{margin-left:20px}
+  </style>
+</head>
+<body>
+  <h1>Redmine Asset & IP Inventory — Developer Guide</h1>
+  <h2>Architecture Overview</h2>
+  <p>MVC plugin for Redmine with service, job, and mailer layers. Permissions: <code>view_inventory</code> and <code>manage_inventory</code>.</p>
+  <ul>
+    <li>Entry: <code>init.rb</code></li>
+    <li>Routes: <code>config/routes.rb</code></li>
+    <li>Settings UI: <code>app/views/settings/_inventory_settings.html.erb</code></li>
+  </ul>
+  <h2>Models</h2>
+  <ul>
+    <li><strong>Asset</strong> — table <code>inventory_assets</code>; fields: name, tag, category, serial_number, owner_email, location, owner, status, purchased_on, notes</li>
+    <li><strong>IpAddress</strong> — table <code>inventory_ip_addresses</code>; fields: address, hostname, interface, mac_address, vendor, status, last_seen_at, asset_id, ip_pool_id</li>
+    <li><strong>IpPool</strong> — range_start, range_end, name, notes; methods for range matching and Free pool</li>
+    <li><strong>AssetVerification</strong> — owner_email, token, status, verified_at, verifier_name, comments, due_date</li>
+  </ul>
+  <h2>Controllers</h2>
+  <ul>
+    <li><strong>AssetsController</strong>: CRUD, search, CSV import</li>
+    <li><strong>IpAddressesController</strong>: index filters, scan, bulk pool assign, duplicate-safe create</li>
+    <li><strong>IpPoolsController</strong>: CRUD and show IPs</li>
+    <li><strong>AssetVerificationsController</strong>: index/start; token show/confirm/decline</li>
+    <li><strong>ExportsController</strong>: verification CSV export with asset/IP details</li>
+  </ul>
+  <h2>Services</h2>
+  <p><strong>IpScanner</strong>: nmap/ping discovery, result persistence, MAC/vendor backfill, optional OS detection, missing down fill.</p>
+  <h2>Jobs</h2>
+  <p><strong>AssetVerificationJob</strong>: creates requests and emails owners based on frequency.</p>
+  <h2>Mailer</h2>
+  <p><strong>InventoryMailer</strong>: sends verification emails (HTML/text).</p>
+  <h2>Views</h2>
+  <p>Assets, IP addresses, IP pools, verification list and token page, settings.</p>
+  <h2>Routes & Permissions</h2>
+  <p>See <code>config/routes.rb</code>; global permissions gate actions.</p>
+  <h2>Settings</h2>
+  <p>Subnet CIDR, scanner, nmap flags, OS detection, OUI file path, Free pool name, Fill missing down, Verification months/subject.</p>
+  <h2>Database Schema</h2>
+  <p>Unique indexes on asset tag and verification token; foreign keys for relationships.</p>
+  <h2>Flows</h2>
+  <ul>
+    <li>Scan → persist → enrich → pool assign</li>
+    <li>Verification cycle → email → confirm/decline → export</li>
+    <li>CSV import → update or create assets → optional IP link</li>
+  </ul>
+  <h2>Extensibility</h2>
+  <p>Multi-subnet, per-project scoping, attachments, owner dashboard.</p>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<p><%= l(:text_verification_greeting) %></p>
+<p><%= l(:text_verification_body_html, default: 'Please verify your asset.') %></p>
+<p>
+  <strong><%= @verification.asset.name %></strong> (<%= @verification.asset.tag %>)
+  <br>
+  <%= l(:label_serial_number) %>: <%= @verification.asset.serial_number %>
+  <br>
+  <%= l(:label_location) %>: <%= @verification.asset.location %>
+</p>
+<p>
+  <a href="<%= asset_verification_url(token: @verification.token) %>"><%= l(:button_confirm) %></a>
+</p>
+

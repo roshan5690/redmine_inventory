@@ -1,0 +1,45 @@
+<div class="contextual">
+  <% if User.current.allowed_to_globally?(:manage_inventory) %>
+    <%= link_to l(:label_asset_new), new_inventory_asset_path, class: 'icon icon-add' %>
+    <%= link_to l(:label_import_assets), import_inventory_assets_path, class: 'icon icon-import' %>
+  <% end %>
+  <%= form_tag inventory_assets_path, method: :get, class: 'searchbox' do %>
+    <%= text_field_tag :q, @query, placeholder: l(:label_search) %>
+    <%= submit_tag l(:button_apply) %>
+  <% end %>
+  </div>
+
+<h2><%= l(:label_inventory) %></h2>
+
+<table class="list">
+  <thead>
+    <tr>
+      <th><%= l(:field_name) %></th>
+      <th><%= l(:label_tag) %></th>
+      <th><%= l(:label_category) %></th>
+      <th><%= l(:label_owner) %></th>
+      <th><%= l(:label_status) %></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @assets.each do |asset| %>
+      <tr>
+        <td><%= link_to asset.name, inventory_asset_path(asset) %></td>
+        <td><%= asset.tag %></td>
+        <td><%= asset.category %></td>
+        <td><%= asset.owner %></td>
+        <td><%= asset.status %></td>
+        <td class="nowrap">
+          <% if User.current.allowed_to_globally?(:manage_inventory) %>
+            <%= link_to l(:button_edit), edit_inventory_asset_path(asset), class: 'icon icon-edit' %>
+            <%= link_to l(:button_delete), inventory_asset_path(asset), method: :delete, data: { confirm: l(:text_are_you_sure) }, class: 'icon icon-del' %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= pagination_links_full @asset_pages %>
+

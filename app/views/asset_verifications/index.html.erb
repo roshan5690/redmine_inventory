@@ -1,0 +1,38 @@
+<div class="contextual">
+  <%= link_to 'Export CSV', export_asset_verifications_csv_path, class: 'icon icon-download' %>
+  <% if User.current.allowed_to_globally?(:manage_inventory) %>
+    <%= link_to l(:label_start_verification_cycle), start_asset_verifications_path, method: :post, class: 'icon icon-reload' %>
+  <% end %>
+</div>
+
+<h2><%= l(:label_asset_verification) %></h2>
+
+<table class="list">
+  <thead>
+    <tr>
+      <th><%= l(:label_asset) %></th>
+      <th><%= l(:label_owner) %></th>
+      <th><%= l(:field_mail) %></th>
+      <th><%= l(:label_status) %></th>
+      <th><%= l(:label_verified_at) %></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @verifications.each do |v| %>
+      <tr>
+        <td><%= link_to v.asset.name, inventory_asset_path(v.asset) %></td>
+        <td><%= v.asset.owner %></td>
+        <td><%= v.owner_email %></td>
+        <td><%= v.status %></td>
+        <td><%= format_time(v.verified_at) if v.verified_at %></td>
+        <td class="nowrap"><%= link_to l(:label_asset_verification), asset_verification_path(token: v.token) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<% if @verifications.empty? %>
+  <p class="nodata"><%= l(:text_no_verifications_yet) %></p>
+<% end %>
+

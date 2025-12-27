@@ -1,0 +1,42 @@
+<div class="contextual">
+  <% if User.current.allowed_to_globally?(:manage_inventory) %>
+    <%= link_to l(:label_ip_pool_new), new_ip_pool_path, class: 'icon icon-add' %>
+  <% end %>
+</div>
+
+<h2><%= l(:label_ip_pools) %></h2>
+
+<table class="list">
+  <thead>
+    <tr>
+      <th><%= l(:field_name) %></th>
+      <th><%= l(:label_range) %></th>
+      <th><%= l(:label_size) %></th>
+      <th><%= l(:label_discovered) %></th>
+      <th><%= l(:label_up) %></th>
+      <th><%= l(:label_assigned) %></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @pools.each do |pool| %>
+      <% counts = pool.counts %>
+      <tr>
+        <td><%= link_to pool.name, ip_pool_path(pool) %></td>
+        <td><%= pool.range_start %> - <%= pool.range_end %></td>
+        <td><%= pool.size %></td>
+        <td><%= counts[:discovered] %></td>
+        <td><%= counts[:up] %></td>
+        <td><%= counts[:assigned] %></td>
+        <td class="nowrap">
+          <% if User.current.allowed_to_globally?(:manage_inventory) %>
+            <%= link_to l(:button_edit), edit_ip_pool_path(pool), class: 'icon icon-edit' %>
+            <%= link_to l(:button_delete), ip_pool_path(pool), method: :delete, data: { confirm: l(:text_are_you_sure) }, class: 'icon icon-del' %>
+          <% end %>
+          <%= link_to l(:label_view_ips), ip_addresses_path(pool_id: pool.id), class: 'icon icon-list' %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+

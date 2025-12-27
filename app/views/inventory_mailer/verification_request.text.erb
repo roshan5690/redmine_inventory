@@ -1,0 +1,9 @@
+<%= l(:text_verification_greeting) %>
+
+<%= l(:text_verification_body_text, default: 'Please verify your asset.') %>
+
+Asset: <%= @verification.asset.name %> (<%= @verification.asset.tag %>)
+Serial: <%= @verification.asset.serial_number %>
+Location: <%= @verification.asset.location %>
+
+Verify: <%= asset_verification_url(token: @verification.token) %>

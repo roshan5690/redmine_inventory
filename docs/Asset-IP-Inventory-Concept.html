@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Redmine Asset & IP Inventory — Concept</title>
+  <style>
+    body{font-family:Segoe UI,Arial,sans-serif;line-height:1.5;margin:40px;color:#222}
+    h1,h2,h3{color:#0b5fa5}
+    code,pre{background:#f6f8fa;border:1px solid #e1e4e8;padding:4px}
+    ul{margin-left:20px}
+  </style>
+  </head>
+<body>
+  <h1>Redmine Asset & IP Inventory — Concept Document</h1>
+  <h2>Overview</h2>
+  <p>A Redmine plugin that centralizes hardware assets and local network IP usage. It discovers devices, categorizes IP ranges into pools, links IPs to assets, and runs periodic owner verification with audit-friendly exports.</p>
+  <h2>Objectives</h2>
+  <ul>
+    <li>Maintain a single-source inventory of assets and their network presence</li>
+    <li>Provide pools for structured IP planning and quick free/down identification</li>
+    <li>Automate discovery using nmap or ping and enrich records (MAC, vendor, OS)</li>
+    <li>Verify ownership every N months via email and capture confirmations/declines</li>
+    <li>Export comprehensive audit datasets to CSV for Excel review</li>
+  </ul>
+  <h2>Key Features</h2>
+  <ul>
+    <li>Asset management: create/edit, CSV import, unique tag, owner/location metadata</li>
+    <li>IP discovery: nmap -sn -PR preferred or /24 ping sweep; sets status and last_seen</li>
+    <li>Enrichment: MAC/vendor via nmap and neighbor tables; optional OS fingerprint</li>
+    <li>IP Pools: define ranges; auto-assign IPs to pools</li>
+    <li>Free/down filtering and bulk actions</li>
+    <li>Verification cycle with token links</li>
+    <li>CSV export: full asset and IP details</li>
+  </ul>
+  <h2>Architecture</h2>
+  <p>Models: Asset, IpAddress, IpPool, AssetVerification. Controllers: Assets, IpAddresses, IpPools, AssetVerifications, Exports. Services: IpScanner. Job: AssetVerificationJob. Mailer: InventoryMailer. Routes and settings align with Redmine conventions.</p>
+  <h2>Operational Workflows</h2>
+  <ul>
+    <li>Discovery and enrichment via scanner</li>
+    <li>Pool management and auto-assignment</li>
+    <li>Free/down visibility and bulk assignment</li>
+    <li>Email verification cycle and reporting</li>
+  </ul>
+  <h2>Security & Dependencies</h2>
+  <p>Token endpoints bypass login for confirm/decline only; permissions gate everything else. Optional nmap and neighbor table access used for enrichment.</p>
+  <h2>Roadmap</h2>
+  <p>Multi-subnet support, owner self-service, attachments.</p>
+</body>
+</html>

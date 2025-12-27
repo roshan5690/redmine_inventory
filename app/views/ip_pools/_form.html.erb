@@ -1,0 +1,12 @@
+<%= form_for @pool do |f| %>
+  <div class="box tabular">
+    <p><%= f.label :name, l(:field_name) %><%= f.text_field :name %></p>
+    <p><%= f.label :range_start, l(:label_range_start) %><%= f.text_field :range_start %></p>
+    <p><%= f.label :range_end, l(:label_range_end) %><%= f.text_field :range_end %></p>
+    <p><%= f.label :notes, l(:field_description) %><%= f.text_area :notes, rows: 3 %></p>
+  </div>
+  <p class="buttons">
+    <%= f.submit l(:button_save) %>
+  </p>
+<% end %>
+

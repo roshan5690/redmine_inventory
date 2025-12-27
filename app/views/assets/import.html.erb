@@ -1,0 +1,12 @@
+<h2><%= l(:label_import_assets) %></h2>
+
+<div class="box">
+  <p><%= l(:text_import_hint) %></p>
+  <p><strong>Headers:</strong> Name, Tag, Category, Serial number, Email, Location, Owner, Status, Purchased on, Description, IP</p>
+</div>
+
+<%= form_tag import_inventory_assets_path, multipart: true, method: :post do %>
+  <p><label>CSV file</label> <input type="file" name="file" accept=".csv"></p>
+  <p class="buttons"><%= submit_tag l(:button_import), class: 'button' %></p>
+<% end %>
+
